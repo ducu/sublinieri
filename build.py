@@ -162,7 +162,8 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
-    shutil.copy(os.path.join(ROOT, 'avatar.jpg'), OUT)
+    for f in ('avatar.jpg', 'og.jpg'):
+        shutil.copy(os.path.join(ROOT, f), OUT)
     os.makedirs(os.path.join(OUT, 'photos'))
     for e in entries:
         for p in e['photos']:
